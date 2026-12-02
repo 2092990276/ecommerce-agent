@@ -27,3 +27,33 @@
 ### 1. 环境准备
 ```bash
 pip install -r requirements.txt
+```
+### 2. 环境变量配置
+在根目录新建 .env 文件，填入你的配置（参考 .env.example）：
+```text
+ZHIPUAI_API_KEY=your_api_key
+ZHIPUAI_BASE_URL=your_base_url
+
+MYSQL_HOST=localhost
+MYSQL_USER=root
+MYSQL_PASSWORD=your_password
+MYSQL_DATABASE=agent_db
+```
+### 3. 数据库初始化
+请在 MySQL 中执行以下 SQL 建表：
+```sql
+CREATE DATABASE IF NOT EXISTS agent_db;
+USE agent_db;
+CREATE TABLE orders (order_id VARCHAR(50) PRIMARY KEY, product_name VARCHAR(100), status VARCHAR(50));
+CREATE TABLE tickets (id INT AUTO_INCREMENT PRIMARY KEY, order_id VARCHAR(50), reason VARCHAR(255), created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE chat_history (id INT AUTO_INCREMENT PRIMARY KEY, session_id VARCHAR(50), role VARCHAR(20), content TEXT, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+```
+### 4. 启动服务
+启动后端：
+```bash
+uvicorn main:app
+```
+启动前端：
+```bash
+streamlit run app_ui.py
+```
