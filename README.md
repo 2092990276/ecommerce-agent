@@ -5,6 +5,9 @@
 ## 📸 项目演示
 
 ![demo](./demo.png)
+## 💾 多轮对话持久化
+*(展示 MySQL `chat_history` 表，证明服务重启后记忆不丢失)*
+![database](./database(1).png)
 
 ## 🏗️ 核心架构
 
