@@ -7,7 +7,12 @@
 ![demo](./demo.png)
 ## 💾 多轮对话持久化
 *(展示 MySQL `chat_history` 表，证明服务重启后记忆不丢失)*
-![database](./database(1).png)
+![database](./chat_history.png)
+
+### 📦 业务数据表 (Orders & Tickets)
+*(Agent 通过 Tool Calling 直接操作业务库)*
+![orders](./orders.png)
+![tickets](./tickets.png)
 
 ## 🏗️ 核心架构
 
